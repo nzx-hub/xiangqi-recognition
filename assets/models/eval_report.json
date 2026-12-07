@@ -1,0 +1,14 @@
+{
+ "boards": 20,
+ "jitter_px": 1.5,
+ "drop_rate": 0.1,
+ "piece_acc": 0.91875,
+ "board_all_correct": 0.0,
+ "status": {
+  "ok": 15,
+  "invalid": 5
+ },
+ "warnings_per_board": 1.15,
+ "latency_ms_mean": 84.8184600006789,
+ "latency_ms_p95": 124.83370000190959
+}

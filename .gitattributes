@@ -1,0 +1,17 @@
+# 统一换行符：避免 Windows 队友提交 CRLF、macOS/Linux 队友看到整文件 diff
+* text=auto eol=lf
+
+# 二进制：不做任何文本转换
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.pth  binary
+*.onnx binary
+*.pt   binary
+*.docx binary
+*.pdf  binary
+
+# 契约文件强制 LF，且 diff 时按代码看
+interfaces.py       text eol=lf
+mocks.py            text eol=lf
+tests/*.py          text eol=lf

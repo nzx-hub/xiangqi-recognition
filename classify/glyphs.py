@@ -34,29 +34,28 @@ GLYPHS = {
 # 优先使用字形差异明显的几种字体；找不到就退化为系统默认
 FONT_NAMES = ["simhei.ttf", "simsun.ttc", "simkai.ttf", "simfang.ttf",
               "STKAITI.TTF", "msyh.ttc", "FZSTK.TTF", "SIMLI.TTF"]
-FONT_DIRS = [os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"), "/usr/share/fonts",
+FONT_NAMES.extend(["NotoSansCJK-Regular.ttc", "NotoSerifCJK-Regular.ttc",
+                   "wqy-zenhei.ttc", "PingFang.ttc", "STHeiti Medium.ttc"])
+FONT_DIRS = [os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"),
+             "/usr/share/fonts", "/System/Library/Fonts", "/Library/Fonts",
              os.path.join(os.path.expanduser("~"), ".fonts")]
 
 
 def available_fonts() -> List[str]:
     """返回本机可用的字体路径列表（去重、按 FONT_NAMES 优先级排序）。"""
-    found, seen = [], set()
-    for name in FONT_NAMES:
-        for d in FONT_DIRS:
-            p = os.path.join(d, name)
-            if os.path.exists(p) and p not in seen:
-                found.append(p)
-                seen.add(p)
-                break
+    font_paths = {}
+    for directory in FONT_DIRS:
+        if not os.path.isdir(directory):
+            continue
+        for root, _, filenames in os.walk(directory):
+            for filename in filenames:
+                if filename.lower().endswith((".ttf", ".ttc")):
+                    font_paths.setdefault(filename.lower(), os.path.join(root, filename))
+
+    found = [font_paths[name.lower()] for name in FONT_NAMES
+             if name.lower() in font_paths]
     if not found:                      # 兜底：扫目录里的任意 ttf/ttc
-        for d in FONT_DIRS:
-            if not os.path.isdir(d):
-                continue
-            for fn in sorted(os.listdir(d)):
-                if fn.lower().endswith((".ttf", ".ttc")):
-                    found.append(os.path.join(d, fn))
-                    if len(found) >= 4:
-                        return found
+        found = [path for _, path in sorted(font_paths.items())[:4]]
     return found
 
 

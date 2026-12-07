@@ -1,0 +1,59 @@
+name: contract
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 契约测试
+        run: python -m pytest tests -q
+
+      - name: 空跑必须产出标准初始 FEN
+        run: |
+          python main.py --mock --turn red > out.json
+          python - <<'PY'
+          import json
+          d = json.load(open("out.json", encoding="utf-8"))
+          expect = "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1"
+          assert d["status"] == "ok", d.get("errors")
+          assert d["fen"] == expect, d["fen"]
+          print("空跑 FEN 正确")
+          PY
+
+      - name: 契约变更必须同步 changelog
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin ${{ github.base_ref }} --depth=1
+          base="origin/${{ github.base_ref }}"
+          changed=$(git diff --name-only "$base"...HEAD)
+          echo "$changed"
+          if echo "$changed" | grep -qx "interfaces.py"; then
+            if ! echo "$changed" | grep -qx "docs/INTERFACE_CHANGELOG.md"; then
+              echo "::error::interfaces.py 有改动，但 docs/INTERFACE_CHANGELOG.md 未更新"
+              exit 1
+            fi
+          fi
+
+      - name: 禁止把模型与大文件带进仓库
+        run: |
+          if git ls-files | grep -Ei '\.(pth|onnx|pt|ckpt)$'; then
+            echo "::error::模型文件必须走 GitHub Release，不能提交到仓库"
+            exit 1
+          fi

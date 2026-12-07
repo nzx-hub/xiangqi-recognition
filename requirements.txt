@@ -1,0 +1,16 @@
+# 环境锁：所有人必须用虚拟环境 + 本文件安装，禁止 git push 前临时升级版本
+# 创建：python -m venv .venv && .venv\Scripts\activate   (Windows)
+# 安装：pip install -r requirements.txt
+#
+# GPU 说明：torch 的 CUDA 版本需按机器单独装，装完再执行本文件，
+#          并在 README 里记录 CUDA 与驱动版本，避免“我这能跑”。
+
+numpy>=1.24,<3.0
+opencv-python>=4.8,<5.0
+pillow>=10.0,<12.0
+
+torch>=2.0,<3.0
+torchvision>=0.15,<1.0
+
+# 测试与质量
+pytest>=7.4,<9.0

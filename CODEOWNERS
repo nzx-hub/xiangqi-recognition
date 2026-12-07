@@ -1,0 +1,22 @@
+# CODEOWNERS —— 谁有权改什么。GitHub 会据此自动指派 reviewer。
+# 用法：把下面的 @your-id-* 换成真实 GitHub 用户名；分支保护里勾选
+#      "Require review from Code Owners"，本文件才真正生效。
+
+# ===== 契约：只有成员 C 能改，且必须三人确认后由 C 提交 =====
+/interfaces.py                 @nzx-hub
+/mocks.py                      @nzx-hub
+/tests/test_contract.py        @nzx-hub
+/docs/INTERFACE_CHANGELOG.md   @nzx-hub
+/docs/INTERFACE.md             @nzx-hub
+
+# ===== 各模块 =====
+/preprocess/                   @explorer1211
+/detect/                       @1457970081-afk
+/classify/                     @nzx-hub
+/assembly/                     @nzx-hub
+
+# ===== 公共资产：任何人改动都要全员 review =====
+/tests/public_set/             @explorer1211 @1457970081-afk @nzx-hub
+/requirements.txt              @explorer1211 @1457970081-afk @nzx-hub
+/.github/                      @explorer1211 @1457970081-afk @nzx-hub
+/main.py                       @explorer1211 @1457970081-afk @nzx-hub

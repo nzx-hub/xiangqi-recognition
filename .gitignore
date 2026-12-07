@@ -1,0 +1,44 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+
+# ---------- 模型与训练产物（绝不入库，走 GitHub Release）----------
+assets/models/*.pth
+assets/models/*.onnx
+assets/models/*.pt
+assets/models/*.ckpt
+runs/
+checkpoints/
+*.log
+
+# ---------- 数据（体积大、含隐私，只保留公共测试集）----------
+data/raw/
+data/synth/
+hard_cases/
+*.mp4
+
+# ---------- 本地与凭据 ----------
+.env
+.env.*
+*.local
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 临时产物 ----------
+preview*.pdf
+*.tmp
+~$*

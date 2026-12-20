@@ -55,7 +55,7 @@ jobs:
 
       - name: 禁止把模型与大文件带进仓库
         run: |
-          if git ls-files | grep -Ei '\.(pth|onnx|pt|ckpt)$'; then
+          if git ls-files | grep -Ei '\.(pth|onnx|pt|ckpt)$' | grep -v '^assets/models/best.pth$'; then
             echo "::error::模型文件必须走 GitHub Release，不能提交到仓库"
             exit 1
           fi

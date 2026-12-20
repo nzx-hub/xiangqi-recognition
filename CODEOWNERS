@@ -18,5 +18,5 @@
 # ===== 公共资产：任何人改动都要全员 review =====
 /tests/public_set/             @explorer1211 @1457970081-afk @nzx-hub
 /requirements.txt              @explorer1211 @1457970081-afk @nzx-hub
-/.github/                      @explorer1211 @1457970081-afk @nzx-hub
+/.github/                      @explorer1211 @1457970081-afk @nzx-hub 
 /main.py                       @explorer1211 @1457970081-afk @nzx-hub
